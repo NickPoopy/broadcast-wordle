@@ -1,0 +1,9 @@
+# Normalise line endings to LF for all text files, regardless of OS.
+* text=auto eol=lf
+
+# Binary assets git should not touch.
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary

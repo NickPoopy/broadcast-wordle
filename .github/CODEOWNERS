@@ -1,0 +1,7 @@
+# Default owners for everything in the repo.
+# Replace with real GitHub handles/teams before going public.
+* @broadcast-wordle/maintainers
+
+# The rules engine is the trust boundary — require domain owners to review.
+/src/domain/ @broadcast-wordle/maintainers
+/src/data/dictionaries/ @broadcast-wordle/content
