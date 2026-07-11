@@ -47,7 +47,9 @@ export const Tile = memo(function Tile({ letter, state, index, revealed, animate
         animate && state === 'filled' && 'animate-pop',
       )}
       style={animate && revealed ? { animationDelay: `${index * 90}ms` } : undefined}
-      role="img"
+      // A tile is a cell within the board's ARIA grid (grid > row > gridcell).
+      // Using role="img" here is invalid as a row child and fails axe.
+      role="gridcell"
       aria-label={letter ? `${letter}, ${STATE_LABEL[state]}` : 'empty'}
     >
       {letter}

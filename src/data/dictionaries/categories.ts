@@ -41,6 +41,7 @@ export const broadcastEngineering: Category = {
     { word: 'BLANK', clue: 'The blanking interval where no active picture is drawn.' },
     { word: 'LOCKS', clue: 'When equipment genlocks cleanly to reference.' },
     { word: 'RACKS', clue: 'The 19-inch equipment racks housing the kit.' },
+    { word: 'VIDEO', clue: 'The moving-image signal itself — the picture path.' },
   ],
 };
 

@@ -1,5 +1,6 @@
 import type { Category, CategoryId, WordEntry } from './dictionaries';
 import { ALL_CATEGORIES, CATEGORY_BY_ID } from './dictionaries';
+import { COMMON_FIVE_LETTER_WORDS } from './words/commonFive';
 
 /**
  * The Dictionary service.
@@ -29,7 +30,15 @@ export class Dictionary {
     this.clueByWord = clueByWord;
     this.answers = [...clueByWord.keys()].sort();
     this.entries = entries;
-    this.validSet = new Set(this.answers);
+
+    // Legal guesses = the curated answers PLUS a general English word list of the
+    // same length. The common list only widens what may be *typed*; it never adds
+    // to the answer pool, so solutions stay broadcast-only.
+    const valid = new Set(this.answers);
+    for (const word of COMMON_FIVE_LETTER_WORDS) {
+      if (word.length === wordLength) valid.add(word);
+    }
+    this.validSet = valid;
   }
 
   /**
@@ -64,12 +73,16 @@ export class Dictionary {
     return this.entries;
   }
 
+  /** Number of accepted guesses (curated answers + common words of this length). */
+  get validGuessCount(): number {
+    return this.validSet.size;
+  }
+
   /**
    * Whether a typed word is an acceptable guess.
    *
-   * MVP policy: a guess is legal if it is a known broadcast term of the right
-   * length. See the roadmap for adding a general English word list so players can
-   * guess common non-broadcast words too.
+   * A guess is legal if it is either a curated broadcast term or a common English
+   * word of the correct length. Answers, however, are always broadcast terms.
    */
   isValidGuess(word: string): boolean {
     return this.validSet.has(word.toUpperCase());

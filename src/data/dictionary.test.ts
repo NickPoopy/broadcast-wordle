@@ -63,3 +63,35 @@ describe('Dictionary', () => {
     expect(dict.size).toBe(0);
   });
 });
+
+describe('general English guess list', () => {
+  const dict = Dictionary.fromCategories([], 5);
+
+  it('accepts common English words as guesses', () => {
+    for (const word of ['VIDEO', 'CRANE', 'HELLO', 'PLANK', 'SLATE', 'ROUND']) {
+      expect(dict.isValidGuess(word)).toBe(true);
+    }
+  });
+
+  it('still rejects non-words of the right length', () => {
+    expect(dict.isValidGuess('ZZZZZ')).toBe(false);
+    expect(dict.isValidGuess('QWXVK')).toBe(false);
+  });
+
+  it('never adds common words to the answer pool', () => {
+    // HELLO is a legal guess but must never be a possible solution.
+    expect(dict.isValidGuess('HELLO')).toBe(true);
+    expect(dict.answerList).not.toContain('HELLO');
+  });
+
+  it('accepts far more guesses than there are answers', () => {
+    expect(dict.validGuessCount).toBeGreaterThan(dict.size);
+    expect(dict.validGuessCount).toBeGreaterThan(300);
+  });
+
+  it('accepts every curated answer as a valid guess', () => {
+    for (const answer of dict.answerList) {
+      expect(dict.isValidGuess(answer)).toBe(true);
+    }
+  });
+});

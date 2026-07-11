@@ -10,7 +10,7 @@ and `TRIAX` to `ST2110`-era vocabulary like `SMPTE`, `SYNCE` and `PATHS`.
 
 ![status](https://img.shields.io/badge/status-M1%20playable-22d3ee)
 ![license](https://img.shields.io/badge/license-MIT-green)
-![tests](https://img.shields.io/badge/tests-76%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-101%20passing-brightgreen)
 
 ---
 
@@ -50,6 +50,7 @@ npm run dev      # start the dev server at http://localhost:5173
 | `npm run test`          | Run the unit/integration test suite once        |
 | `npm run test:watch`    | Run tests in watch mode                         |
 | `npm run test:coverage` | Run tests with a coverage report + quality gate |
+| `npm run test:e2e`      | Playwright e2e + axe a11y (builds & previews)   |
 | `npm run lint`          | ESLint (a11y, React, TypeScript) with zero-warn |
 | `npm run typecheck`     | `tsc --noEmit` strict type check                |
 | `npm run format`        | Prettier write                                  |
@@ -90,7 +91,7 @@ and register it in [`categories.ts`](src/data/dictionaries/categories.ts).
 ## Tech stack
 
 React 18 · TypeScript (strict) · Vite · TailwindCSS · Zustand · Vitest +
-Testing Library · Playwright (planned) · vite-plugin-pwa · GitHub Actions.
+Testing Library · Playwright + axe-core · vite-plugin-pwa · GitHub Actions.
 
 See [ADR-0001](docs/adr/0001-tech-stack.md) for why Vite over Next.js.
 

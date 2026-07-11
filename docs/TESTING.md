@@ -9,27 +9,26 @@ source).
 
 ## The test pyramid
 
-| Layer                    | Tool                             | Status      |
-| ------------------------ | -------------------------------- | ----------- |
-| Unit — domain/data/state | Vitest                           | ✅ 76 tests |
-| Integration — store      | Vitest + in-memory adapter       | ✅          |
-| Component — UI smoke     | React Testing Library            | 🔜 M4       |
-| End-to-end               | Playwright                       | 🔜 M4       |
-| Accessibility            | axe-core (jest-axe / Playwright) | 🔜 M4       |
-| Visual regression        | Playwright snapshots             | 🔜 M4       |
+| Layer                    | Tool                                 | Status       |
+| ------------------------ | ------------------------------------ | ------------ |
+| Unit — domain/data/state | Vitest                               | ✅ 101 tests |
+| Integration — store/Game | Vitest + in-memory adapter           | ✅           |
+| Component — UI           | React Testing Library                | ✅           |
+| End-to-end               | Playwright (chromium + mobile)       | ✅           |
+| Accessibility            | @axe-core/playwright (WCAG 2.1 A/AA) | ✅           |
+| Visual regression        | Playwright snapshots                 | 🔜 M3        |
 
 ## Coverage policy
 
 The coverage gate (80% statements/branches/functions/lines) is **scoped to the
 logic layers** — `src/domain`, `src/data`, `src/state`, `src/persistence` — which
-currently sit at ~92% overall and 100% for the domain.
+currently sit at ~94% overall and 100% for the domain.
 
 Presentational React components are deliberately **excluded from the line-coverage
 gate**. Line coverage is a poor proxy for UI correctness; those components are
 verified instead with React Testing Library behavioural tests and Playwright
-end-to-end + axe accessibility tests (arriving in milestone M4). This is a
-conscious, documented trade-off, not an oversight — see
-[ADR-0003](adr/0003-coverage-policy.md).
+end-to-end + axe accessibility tests. This is a conscious, documented trade-off,
+not an oversight — see [ADR-0003](adr/0003-coverage-policy.md).
 
 Pure type-only files (`types.ts`, `port.ts`) and barrel `index.ts` re-exports are
 excluded because they contain no runtime logic.
@@ -37,10 +36,25 @@ excluded because they contain no runtime logic.
 ## Running
 
 ```bash
-npm run test            # once
-npm run test:watch      # watch mode
-npm run test:coverage   # with the coverage gate
+npm run test             # unit/integration/component, once
+npm run test:watch       # watch mode
+npm run test:coverage    # with the coverage gate
+
+npm run test:e2e:install # one-time: download the Playwright browser
+npm run test:e2e         # Playwright e2e + axe (builds & previews first)
 ```
+
+## End-to-end & accessibility
+
+Playwright specs live in `tests/e2e/` and run against the **production preview
+build**, so they exercise exactly what ships. `game.spec.ts` covers the happy
+paths (load, guess, validation, help dialog, mode switch); `accessibility.spec.ts`
+runs axe-core over the main screen, the settings dialog and high-contrast mode,
+failing the build on any `serious`/`critical` WCAG 2.1 A/AA violation.
+
+> The a11y suite already earned its keep: it caught an invalid ARIA structure
+> (tiles exposed as `role="img"` inside a `role="row"`), which was fixed to
+> `role="gridcell"`.
 
 ## Notable test cases
 

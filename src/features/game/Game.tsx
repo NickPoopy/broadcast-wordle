@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Toast } from '@/components/Toast';
+import { useGameSounds } from '@/features/audio/useGameSounds';
 import { useApplyTheme } from '@/features/settings/useApplyTheme';
 import { SettingsModal } from '@/features/settings/SettingsModal';
 import { StatsModal } from '@/features/stats/StatsModal';
@@ -25,6 +26,13 @@ export function Game() {
   const autoStatsShown = useRef(false);
 
   useApplyTheme(store.settings);
+  useGameSounds({
+    currentInput: store.currentInput,
+    guesses: store.guesses,
+    status: store.status,
+    shakeNonce: store.shakeNonce,
+    soundEnabled: store.settings.sound,
+  });
 
   // Hydrate persisted state once on mount. Uses getState so the effect does not
   // re-run on every store update (the hook returns a fresh object each render).

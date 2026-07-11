@@ -6,6 +6,23 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added — Milestone M2: Hardening & UX polish
+
+- General English guess list (300+ common five-letter words) so ordinary words
+  like `VIDEO`/`CRANE` are legal guesses; answers stay broadcast-only.
+- Synthesised Web Audio sound effects (key/delete/invalid/reveal/win/lose), no
+  external assets, gated by the sound setting.
+- React Testing Library component/integration tests (Tile, Keyboard, full Game
+  play-through), Playwright e2e (chromium + mobile) and @axe-core/playwright
+  WCAG 2.1 A/AA accessibility tests; new CI job runs them.
+- Test count 76 → 101; logic-layer coverage ~94% (domain 100%).
+
+### Fixed
+
+- Corrected an invalid ARIA grid structure (tiles were `role="img"` inside a
+  `role="row"`; now `role="gridcell"`), caught by the new axe suite.
+- Gave the `VIDEO` entry a proper glossary clue.
+
 ## [0.1.0] — 2026-07-11
 
 ### Added — Milestone M1: Foundation & playable core
