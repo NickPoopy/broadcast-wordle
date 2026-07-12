@@ -42,6 +42,11 @@ export const broadcastEngineering: Category = {
     { word: 'LOCKS', clue: 'When equipment genlocks cleanly to reference.' },
     { word: 'RACKS', clue: 'The 19-inch equipment racks housing the kit.' },
     { word: 'VIDEO', clue: 'The moving-image signal itself — the picture path.' },
+    {
+      word: 'PLUGE',
+      clue: 'Test signal for lining up black level (Picture Line-Up Generation Equipment).',
+    },
+    { word: 'CHIPS', clue: 'Slang for the semiconductor sensors/ICs inside the kit.' },
   ],
 };
 
@@ -65,6 +70,8 @@ export const visionMixing: Category = {
     { word: 'AUXES', clue: 'Auxiliary buses routing sources to extra outputs.' },
     { word: 'SPLIT', clue: 'A split-screen composite of two sources.' },
     { word: 'TRANS', clue: 'Shorthand for a transition (mix/wipe/cut).' },
+    { word: 'CRAWL', clue: 'Scrolling text ticker along the bottom of screen.' },
+    { word: 'LOWER', clue: 'A lower-third caption / name strap.' },
   ],
 };
 
@@ -120,6 +127,7 @@ export const timing: Category = {
     { word: 'PHASE', clue: 'Sub-second alignment maintained by PTP.' },
     { word: 'TIMES', clue: 'Timestamps exchanged to compute path delay.' },
     { word: 'SYNCE', clue: 'Synchronous Ethernet — frequency over the physical layer.' },
+    { word: 'TIMER', clue: 'Countdown / stopwatch clock in the gallery.' },
   ],
 };
 
@@ -152,6 +160,7 @@ export const replay: Category = {
     { word: 'SCRUB', clue: 'Shuttle back and forth through recorded media.' },
     { word: 'LOOPS', clue: 'Repeating playback of a marked segment.' },
     { word: 'TAKES', clue: 'Recorded attempts you can cut between.' },
+    { word: 'TAPES', clue: 'Legacy videotape media — "roll the tapes".' },
   ],
 };
 
@@ -171,6 +180,10 @@ export const camera: Category = {
     { word: 'STOPS', clue: 'F-stops — units of lens aperture/exposure.' },
     { word: 'CRANE', clue: 'A camera crane / jib for sweeping moves.' },
     { word: 'DUTCH', clue: 'A canted "Dutch angle" framing.' },
+    { word: 'CRABS', clue: 'Crabbing — moving the camera/dolly sideways.' },
+    { word: 'DOLLY', clue: 'Wheeled platform for smooth camera moves.' },
+    { word: 'TRUCK', clue: 'Trucking — tracking the camera parallel to the subject.' },
+    { word: 'BOOMS', clue: 'Camera booms/jibs that sweep the shot vertically.' },
   ],
 };
 
@@ -190,6 +203,8 @@ export const audio: Category = {
     { word: 'LIMIT', clue: 'A limiter capping peaks to avoid clipping.' },
     { word: 'TONES', clue: 'Line-up tone used to set reference levels.' },
     { word: 'SENDS', clue: 'Aux sends feeding effects or monitor mixes.' },
+    { word: 'BLEED', clue: 'Unwanted spill of one source into another mic.' },
+    { word: 'SEGUE', clue: 'A smooth transition straight from one item into the next.' },
   ],
 };
 
@@ -209,6 +224,7 @@ export const lighting: Category = {
     { word: 'SCRIM', clue: 'A mesh that reduces a lamp’s intensity.' },
     { word: 'SNOOT', clue: 'A tube that narrows a light into a beam.' },
     { word: 'HAZER', clue: 'A haze machine revealing light beams in air.' },
+    { word: 'SPILL', clue: 'Stray light falling outside the intended area.' },
   ],
 };
 
@@ -248,6 +264,9 @@ export const slang: Category = {
     { word: 'DRUMS', clue: 'Cable drums you spool camera/SMPTE fibre off.' },
     { word: 'GAFFA', clue: 'Gaffa tape — the crew’s universal fixative.' },
     { word: 'GRAMS', clue: 'Radio slang for pre-recorded audio/jingles.' },
+    { word: 'GENNY', clue: 'Slang for the generator powering an OB.' },
+    { word: 'FLOOR', clue: 'The studio floor — where the floor manager runs the show.' },
+    { word: 'ASTON', clue: 'UK slang for an on-screen name caption / lower third.' },
   ],
 };
 
